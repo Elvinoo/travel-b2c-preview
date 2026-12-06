@@ -47,6 +47,9 @@ collect(content("en").en);
 collect(content("refinement").refinement);
 collect(content("interface").interfaceCopy);
 collect(content("flights").flightCopy);
+collect(content("day-builder-copy").dayBuilderCopy);
+collect(content("day-builder-data").dayActivities, true);
+collect(content("day-builder-data").sampleDayLocations);
 const catalog = content("catalog");
 for (const name of [
   "destinations",

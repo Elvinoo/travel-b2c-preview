@@ -12,6 +12,12 @@ export type Trip = {
   flexible: boolean;
   adults: number;
   children: number;
+  childrenAges: number[];
+  travelType: string;
+  arrivalTime: string;
+  arrivalService: "transfer" | "tour" | "none";
+  dayCount: number;
+  dayActivities: Record<number, string[]>;
   flights: "" | "yes" | "no";
   interests: string[];
   places: string[];
@@ -33,6 +39,12 @@ export const initialTrip: Trip = {
   flexible: true,
   adults: 2,
   children: 0,
+  childrenAges: [],
+  travelType: "Culture",
+  arrivalTime: "",
+  arrivalService: "transfer",
+  dayCount: 6,
+  dayActivities: {},
   flights: "",
   interests: [],
   places: [],
