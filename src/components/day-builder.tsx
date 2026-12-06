@@ -68,6 +68,28 @@ export function DayBuilder() {
     const selectedTour = tours.find((item) => item.visible && item.id === params.get("tour"));
     const destination = destinations.find((item) => item.id === params.get("destination"));
     const interest = params.get("interest");
+    if (params.get("from") === "home") {
+      const start = params.get("start") || "";
+      const end = params.get("end") || "";
+      const flexible = params.get("flexible") === "1";
+      const count = start && end ? inclusiveDays(start, end) : 6;
+      const validDatePair = /^\d{4}-\d{2}-\d{2}$/.test(start) && /^\d{4}-\d{2}-\d{2}$/.test(end) && count > 0 && count <= maxDays && end >= start;
+      if ((flexible && !start && !end) || validDatePair) {
+        const adults = Number(params.get("adults"));
+        const children = Number(params.get("children"));
+        const childCount = Number.isInteger(children) ? Math.min(12, Math.max(0, children)) : 0;
+        const style = params.get("style") || "Culture";
+        const validStyles = ["Culture", "Nature", "Adventure", "Gastronomy", "A little of everything"];
+        setTrip({ ...initialTrip, start, end, flexible,
+          adults: Number.isInteger(adults) ? Math.min(12, Math.max(1, adults)) : 2,
+          children: childCount,
+          childrenAges: Array.from({ length: childCount }, () => 7),
+          travelType: validStyles.includes(style) ? style : "Culture", dayCount: count });
+        setStage(childCount ? 0 : 1);
+        setActiveDay(0);
+        return;
+      }
+    }
     if (selectedTour) {
       setTrip((current) => ({ ...current, tourId: selectedTour.id, dayCount: selectedTour.duration,
         dayActivities: {}, places: [...selectedTour.destinations],

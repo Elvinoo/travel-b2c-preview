@@ -7,6 +7,7 @@ import "./refinements.css";
 import "./locales.css";
 import "./flights.css";
 import "./day-builder.css";
+import "./home-builder.css";
 export const metadata: Metadata = {
   title: {
     default: `${brand.name} | Thoughtfully personal journeys`,

@@ -26,6 +26,8 @@ import {
   ItineraryDay,
 } from "@/content/catalog";
 import { TravelImage } from "./travel-image";
+import { HomeTripStarter } from "./home-trip-starter";
+import { dayBuilderCopy as builderCopy } from "@/content/day-builder-copy";
 import { CTA, DestinationCards, TourCards } from "./site";
 
 export function FeaturedJourneys() {
@@ -169,7 +171,7 @@ export function RefinedHome() {
   const { t, r, tr, unit } = useLocale();
   return (
     <>
-      <section className="hero refined-hero">
+      <section className="hero refined-hero home-builder-hero">
         <TravelImage
           className="hero-image"
           src={images.hero}
@@ -182,36 +184,12 @@ export function RefinedHome() {
         <div className="hero-content wrap">
           <span className="hero-kicker">
             <span />
-            {r.heroEdition}
+            {tr(builderCopy.eyebrow)}
           </span>
-          <h1>{t.hero.title}</h1>
-          <p>{t.hero.description}</p>
-          <div className="hero-buttons">
-            <Link className="button light" href="/build-your-trip">
-              {r.build}
-              <ArrowUpRight size={18} />
-            </Link>
-            <Link className="hero-secondary" href="/tours">
-              {r.exploreTours}
-              <ArrowRight size={18} />
-            </Link>
-          </div>
+          <h1>{tr(builderCopy.title)}</h1>
+          <p>{tr(builderCopy.description)}</p>
+          <HomeTripStarter />
         </div>
-        <Link className="hero-postcard" href="/destinations/baku">
-          <TravelImage
-            src={images.oldCity}
-            alt={destinations[0].alt}
-            role="destination"
-          />
-          <span>
-            <small>
-              {tr("FROM OLD CITY LANES")}
-              <br />
-              {tr("TO OPEN MOUNTAIN SKIES")}
-            </small>
-            <ArrowUpRight size={18} />
-          </span>
-        </Link>
         <div className="hero-bottom wrap">
           <span>{t.hero.footnote}</span>
           <a href="#discover" aria-label={t.helpers.scroll}>

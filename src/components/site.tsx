@@ -9,6 +9,7 @@ import { TripProvider } from "./trip-state";
 import { RefinedHome, TourDetail, DestinationDetail } from "./discovery";
 import { TravelImage } from "./travel-image";
 import { photographyNote } from "@/content/photography";
+import { dayBuilderCopy as builderCopy } from "@/content/day-builder-copy";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -55,7 +56,7 @@ function SiteChromeContent({ children }: { children: React.ReactNode }) {
               destinations.find((destination) => destination.id === section[1])
                 ?.name || names.destinations,
             )
-          : names[route] || t.hero.title.replace(/\n/g, " ");
+          : names[route] || tr(builderCopy.title);
     const pageTitle =
       !route && locale === "en"
         ? `${brand.name} | Thoughtfully personal journeys`
